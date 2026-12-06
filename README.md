@@ -1,0 +1,30 @@
+# Family Frame: hardware and complete rebuild guide
+
+Turn an Akimart ZN-DP1002 Frameo frame into a managed, photo-only Immich family frame.
+This guide records the December 2026 pilot and the steps needed to reproduce it later.
+The existing Immich server remains a separate, unchanged service.
+
+| Repository | Responsibility | Latest software |
+|---|---|---|
+| [This guide](https://github.com/klownicle/family-frame-setup) | Hardware, backups, update containment, end-to-end setup | Documentation snapshot |
+| [Launcher](https://github.com/klownicle/family-frame-launcher) | Dark Home chooser; Family Frame default; Frameo fallback | 0.5.0, code 5 |
+| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.1.20, code 21 |
+| [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.1.0 |
+
+## Read and execute in this order
+
+1. [Identify the exact hardware and establish USB access](docs/hardware-and-access.md).
+2. [Make private backups and understand recovery limits](docs/backups-and-recovery.md).
+3. **Before internet access**, [disable stock updater packages and contain Frameo with the VPN firewall](docs/update-protection.md).
+4. [Install the apps, select Home, deploy the manager and enroll](docs/rebuild.md).
+5. Configure [Cloudflare and local administration](docs/cloudflare.md), then test on a cellular hotspot.
+6. Use the [operations and troubleshooting guide](docs/operations.md) and [validation record](docs/validation.md).
+
+The frame remains on its stock Android 8.1 firmware. Root was present in the factory image;
+we did not install Magisk, flash a ROM or prove a complete firmware restoration procedure.
+Frameo remains installed and enabled. Its network is normally blocked to prevent its
+integrated self-updater. Disabling the two separate updater packages alone is insufficient.
+
+Examples use `frames.example.com`, `192.168.1.50` and `<FRAME_SERIAL>`; substitute your values.
+The original pilot URL is a non-secret default in the app's connection UI; change it during setup.
+No credentials, device images, personal photos or signing keys are distributed here.
