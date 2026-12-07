@@ -1,5 +1,13 @@
 # Family Frame: hardware and complete rebuild guide
 
+> **Personal AI-created project — no warranty or support.** Project-specific code and
+> documentation were created entirely with AI for the owner's personal use. Free to use
+> under the [MIT License](LICENSE). Software and instructions are provided **as is**;
+> correctness, completeness, functionality, compatibility and security are not guaranteed.
+> There is no obligation to provide assistance, maintenance, fixes or updates. Use at your
+> own risk; warranty and liability limitations apply to the extent permitted by law.
+> Read [the full usage and support disclaimer](DISCLAIMER.md). Third-party rights remain unchanged.
+
 Turn an Akimart ZN-DP1002 Frameo frame into a managed, photo-only Immich family frame.
 This guide records the December 2026 pilot and the steps needed to reproduce it later.
 The existing Immich server remains a separate, unchanged service.
@@ -44,3 +52,15 @@ See the screenshots in each product repository:
 - [Launcher](https://github.com/klownicle/family-frame-launcher#screenshots)
 - [Android app settings](https://github.com/klownicle/family-frame-android#screenshots)
 - [Manager dashboard and releases](https://github.com/klownicle/family-frames-manager#screenshots)
+
+## Slideshow examples
+
+These actual Android 0.6.1 captures use a public scenic photograph and a generic library
+label. The original device configuration and cache were restored after capture.
+
+![Slideshow with controls hidden](https://raw.githubusercontent.com/klownicle/family-frame-android/main/docs/images/app-slideshow.png)
+
+![Slideshow after touching the screen](https://raw.githubusercontent.com/klownicle/family-frame-android/main/docs/images/app-slideshow-controls.png)
+
+Photo: [David McLenachan / Unsplash](https://unsplash.com/photos/K8IlloSJ4fI),
+[Unsplash License](https://unsplash.com/license); third-party material, not MIT-licensed.
