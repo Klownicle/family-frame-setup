@@ -1,9 +1,6 @@
 # Publication snapshot
 
-Prepared 2026-12-06 from monorepo commit `55a87af`. Only the current software release is included.
-
-The stock updater restore-plan host tests passed37 checks without device access. Documentation separates logical-backup/recovery observations from unverified firmware restoration. This publication made no live frame, Ubuntu or Immich changes.
-
-Private credentials, keys, firmware, photos, runtime data and raw diagnostics are excluded.
-Known private-credential scanning and local documentation-link validation are recorded before upload.
-The GitHub web interface supplies its own commit history; this directory is a curated export, not a synchronized clone of that history.
+Prepared2026-12-07 from monorepo commit `8bbf0880ab223ef83b09f92319385a37fc2ec395`. Hardware/recovery observations are preserved; broader device-wide network denial remains unimplemented.
+See docs/validation.md for evidence and practical limits. Private credentials, signer keys,
+firmware, photos, runtime data and raw diagnostics are excluded. The directories are curated
+standalone exports; GitHub web commits provide their own history.

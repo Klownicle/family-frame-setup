@@ -8,8 +8,8 @@ The existing Immich server remains a separate, unchanged service.
 |---|---|---|
 | [This guide](https://github.com/klownicle/family-frame-setup) | Hardware, backups, update containment, end-to-end setup | Documentation snapshot |
 | [Launcher](https://github.com/klownicle/family-frame-launcher) | Dark Home chooser; Family Frame default; Frameo fallback | 0.5.0, code 5 |
-| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.1.20, code 21 |
-| [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.1.0 |
+| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.2.3, code 26 |
+| [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.2.2 |
 
 ## Read and execute in this order
 
@@ -28,3 +28,7 @@ integrated self-updater. Disabling the two separate updater packages alone is in
 Examples use `frames.example.com`, `192.168.1.50` and `<FRAME_SERIAL>`; substitute your values.
 The original pilot URL is a non-secret default in the app's connection UI; change it during setup.
 No credentials, device images, personal photos or signing keys are distributed here.
+
+* [Multiple libraries, Camera uploads, remote support and current management behavior](docs/multiple-libraries-and-management.md)
+
+* [Network containment findings and remaining work](docs/network-review.md)
