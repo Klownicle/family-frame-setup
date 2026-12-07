@@ -75,3 +75,9 @@ policy readback before leaving the frame unattended.
 The firewall does not stop a user-approved Family Frame update; those are authenticated,
 same-signer APK updates managed by our controller. It also cannot stop an offline firmware
 flash or physical factory reset. See the recovery guide for the limits of the fallback.
+
+## Broader network restrictions
+
+The pilot also blocks new/unknown app connections, but most preinstalled packages remain allowed.
+A full Family Frame-only network allowlist has not been applied. Preserve DHCP/system UID1000,
+DNS and time recovery when designing one. See [the measured review](network-review.md).

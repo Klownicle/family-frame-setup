@@ -19,7 +19,7 @@ of Immich. Keep all new services in a separate project named `family-frames`.
 4. Install Family Frame **and** the launcher:
 
    ```powershell
-   & $adb -s '<FRAME_SERIAL>' install -r '.\Family-Frame-0.1.20.apk'
+   & $adb -s '<FRAME_SERIAL>' install -r '.\Family-Frame-0.2.3.apk'
    & $adb -s '<FRAME_SERIAL>' install -r '.\Frame-Launcher-0.5.0.apk'
    & $adb -s '<FRAME_SERIAL>' shell am start -n com.klownicle.framechooser/.MainActivity
    ```
@@ -39,8 +39,7 @@ of Immich. Keep all new services in a separate project named `family-frames`.
    the intended Immich source account: album.read, asset.read, asset.view; add face.read only
    for optional face-aware framing. Save it privately on the controller, never on the frame.
 7. In the manager create separate Mom/Dad frame records. Both can initially use one source
-   account and independent album/photo assignments. Later switch Mom to another configured
-   source account without changing Dad's assignments. A source is an API identity, not a frame login.
+   account and independent album/photo assignments. Attach one or more configured source accounts to either frame without changing the other frame’s assignments. A source is an API identity, not a frame login.
 8. Generate a one-use setup code for the physical frame. In the app configure controller URL,
    proxy header, and the code. Codes expire after 15 minutes. Enrollment saves the individual
    frame credential locally; routine playback needs no repeated login.
