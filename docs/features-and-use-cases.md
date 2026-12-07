@@ -1,6 +1,6 @@
 # Why Family Frame: features, responsibilities and intended use
 
-This catalog describes Android **0.7.0 / build 35**, manager **0.7.0**, and launcher
+This catalog describes Android **0.8.0 / build 36**, manager **0.8.0**, and launcher
 **0.5.0 / build 5** as of December 7, 2026. It records implemented behavior and the intended
 household workflow. The physical pilot is a rooted Akimart ZN-DP1002 running stock Android
 8.1 on Rockchip RK3326; other devices and a larger fleet have not been certified.
@@ -86,7 +86,7 @@ household dashboard, not a multi-tenant service with separate recipient administ
 | Face-aware framing | Optional Immich face geometry helps protect people when cropping. When a safe Fill crop cannot retain the group, whole-photo Fit may leave borders. Person names/identities are not sent to the frame. |
 | Fades | Optional crossfades for automatic photo changes; swipe motion remains directly interactive. |
 | Countdown line | Optional thin reverse progress bar along the bottom. Pause stops the countdown. |
-| Photo order | Shuffle, Chronological, or Photos On This Day (Mixed). Online Shuffle uses a persistent full-library no-repeat cycle; offline shuffle avoids immediate repeats. |
+| Photo order | Shuffle, Chronological, Photos On This Day (Mixed), or Today. Online Shuffle uses a persistent full-library no-repeat cycle; offline shuffle avoids immediate repeats. |
 | Local library switches | Turn an attached source off/on in Slideshow configuration without removing its saved album choices. |
 | Hide a photo | Tap the red X, confirm Do Not Show Again, and hide it for this frame/source. Offline choices queue for reconnect. |
 | Hidden Images | On-device gallery with previews and Unhide. This gallery is on the app, not the management website. |
@@ -193,6 +193,10 @@ retention (latest five by default). Assigned copies and the latest approved rele
 protected, so the catalog can exceed the nominal retention count. This is the Family Frame
 app update path; launcher, manager, firewall and firmware upgrades are separate operator tasks.
 See [release operations](github-releases.md).
+
+## Today: a chronological daily stream
+
+Today shows only captures from the current full calendar date in the frame's time zone, in capture-time order. It loops through the day, discovers newly uploaded captures, and resets at local midnight. Camera uploads participates only when shared to that frame. Empty days wait for photos; old photographs uploaded today remain old captures. The main offline sample stays intact. See [Today setup, caching and validation](today-playback.md).
 
 ## Cache, reconnect and On This Day
 
