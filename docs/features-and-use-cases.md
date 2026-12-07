@@ -1,6 +1,6 @@
 # Why Family Frame: features, responsibilities and intended use
 
-This catalog describes Android **0.8.0 / build 36**, manager **0.8.0**, and launcher
+This catalog describes Android **0.9.0 / build 37**, manager **0.9.0**, and launcher
 **0.5.0 / build 5** as of December 7, 2026. It records implemented behavior and the intended
 household workflow. The physical pilot is a rooted Akimart ZN-DP1002 running stock Android
 8.1 on Rockchip RK3326; other devices and a larger fleet have not been certified.
@@ -319,3 +319,7 @@ the slideshow while the administrator changes sharing and checks status from hom
 
 For exact rebuilding and operational checks, follow [the main guide](../README.md),
 [operations](operations.md), and [validation and unverified behavior](validation.md).
+
+## Alternate Libraries
+
+Choose Daily, Weekly or Monthly in Slideshow configuration to give one enabled shared library the full slideshow for a calendar period in the frame time zone. Off preserves mixed playback. All existing photo orders work within the selected account; the offline cache remains intact. See [calendar behavior and rollout](alternate-libraries.md).
