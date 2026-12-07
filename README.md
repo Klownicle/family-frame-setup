@@ -12,6 +12,69 @@ Turn an Akimart ZN-DP1002 Frameo frame into a managed, photo-only Immich family 
 This guide records the December 2026 pilot and the steps needed to reproduce it later.
 The existing Immich server remains a separate, unchanged service.
 
+## Why this software exists
+
+The starting point was simple: **give Mom and Dad separate frames, choose what each sees,
+and look after those frames remotely without making either person manage a photo server.**
+Both frames might initially use **User's Library** with different albums. Later, Mom could
+use her own Immich account for scanned memories, or one frame could combine selected albums
+from several accounts. The person using the frame should be able to enjoy photos, connect
+Wi-Fi, adjust the screen and hide an unwanted picture. The person maintaining it should be
+able to manage sharing, see whether it checked in, help with a screenshot-and-tap session,
+and approve software updates from one place.
+
+[ImmichFrame](https://immichframe.dev/docs/overview) and
+[Immich Kiosk](https://github.com/damongolding/immich-kiosk) are excellent projects to
+evaluate first and may be a better, more polished fit for many people. This personal project
+grew around the particular combination of household management, offline playback, consent
+for remote help, update approval and hardware controls wanted for this rooted Frameo pilot.
+That is a statement of personal fit, not a claim that those alternatives cannot manage
+multiple displays or offer overlapping features. Check their current documentation when choosing.
+
+## What it can do
+
+| Perspective | Current capabilities |
+|---|---|
+| Person using the frame | Photo-only playback; tap controls; Previous/Next and Pause; finger-following swipes; pinch zoom/pan; configurable duration, Fit/Fill, fades and countdown line; readable photo captions. |
+| Personal preferences | Brightness/volume, daily sleep schedule, time zone, clock formats, optional weather with location search/manual coordinates, text sizes and Left/Right widget positioning. |
+| Local library choices | Turn attached libraries off/on locally; hide a photo with confirmation; preview/unhide it in the app; browse cached previews and request a replacement. Immich originals are preserved. |
+| Administrator sharing | Name/enroll frames; attach one or several read-only Immich source accounts; select different albums, individual photos or Camera uploads for each frame; replace source API keys. |
+| Remote settings and status | Change supported shared settings; see recent online/offline status, uptime, app version, sync/errors, storage charts and hardware including chipset/board; inspect reported cache inventory and queue replacements. |
+| Remote assistance | Request a screenshot-and-tap session with on-frame approval and a visible Stop control. Unattended approval can be enabled only on the physical device. |
+| Software management | Mirror stable GitHub APKs into a local catalog, manually or on a schedule; require owner approval; follow the latest approved release or pin a version per frame; keep/download local copies and configure retention. Installation still requires device approval. |
+| Offline operation | Bounded persistent photo cache, reconnect/retry, progress and a limited activity log, stale-assignment cleanup after reconnect, configurable space allowance and a 1 GiB free-space safeguard. |
+| Appliance setup | Dark startup chooser with Family Frame default and Frameo fallback; separate stock updater disabling; pinned Rethink VPN/firewall containment; guarded USB debugging, maintenance and graceful power controls on the tested hardware. |
+| Existing infrastructure | Independent Docker Compose manager alongside Immich, read-only API access, configurable controller URL/custom edge header, individual saved frame credentials, Cloudflare HTTPS route and trusted-LAN administration. No Home Assistant is required. |
+
+**[Read the complete feature catalog, settings ownership, usage examples and limits](docs/features-and-use-cases.md).**
+The catalog describes Android/manager **0.6.1** and launcher **0.5.0**; it separates implemented
+behavior from deployment options and unverified hardware behavior.
+
+## Typical intended use
+
+1. **Prepare at home.** Verify matching hardware, preserve private backups, contain stock
+   updaters, install the launcher/app, deploy the separate manager and add a restricted Immich
+   source key. Create a named frame and enroll it using its one-use setup code.
+2. **Choose the recipient's collection.** For Dad, share selected trips and family albums
+   from User's Library. For Mom, select a different collection from that same account, her own
+   account of scanned photos, or a combination. Sharing Camera uploads is an explicit choice.
+3. **Hand over a simple frame.** Connect the recipient's Wi-Fi, confirm a useful cache is
+   downloaded, choose display/sleep preferences and explain tap/swipe, hide/unhide and update
+   approval. The frame remembers its connection; it needs no routine Immich login.
+4. **Maintain it from home.** Add photos to an assigned album or change selections in the
+   manager. Connected frames pick changes up through polling and downloads; cached photos keep
+   playing through outages. Check status, request remote help when needed, and review/approve
+   new APKs before they are offered to following frames.
+
+The current hardware evidence is **one physical pilot frame**, not a tested Mom-and-Dad fleet.
+Album changes are eventually synchronized, not instant push delivery. Sleep is currently a
+black/dim app screen; true hardware display-off/tap-to-wake and remote power-on are unproven.
+In 0.6.1, online playback also uses the downloaded photo subset. Online-first shuffle across
+the full assigned library with an offline-only fallback cache is a requested future change,
+not an existing feature.
+See the [full limitations](docs/features-and-use-cases.md#boundaries-and-current-limitations)
+before using this as a rebuild or deployment guide.
+
 | Repository | Responsibility | Latest software |
 |---|---|---|
 | [This guide](https://github.com/klownicle/family-frame-setup) | Hardware, backups, update containment, end-to-end setup | Documentation snapshot |
@@ -43,6 +106,8 @@ No credentials, device images, personal photos or signing keys are distributed h
 
 * [Weather, location search and clock](docs/weather-and-clock.md)
 * [GitHub APK mirroring, approval and persistent notices](docs/github-releases.md)
+
+* [Complete features, intended household use and current limitations](docs/features-and-use-cases.md)
 
 
 ## Screenshots
