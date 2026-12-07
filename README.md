@@ -47,7 +47,7 @@ multiple displays or offer overlapping features. Check their current documentati
 | Existing infrastructure | Independent Docker Compose manager alongside Immich, read-only API access, configurable controller URL/custom edge header, individual saved frame credentials, Cloudflare HTTPS route and trusted-LAN administration. No Home Assistant is required. |
 
 **[Read the complete feature catalog, settings ownership, usage examples and limits](docs/features-and-use-cases.md).**
-The catalog describes Android/manager **0.6.1** and launcher **0.5.0**; it separates implemented
+The catalog describes Android/manager **0.7.0** and launcher **0.5.0**; it separates implemented
 behavior from deployment options and unverified hardware behavior.
 
 ## Typical intended use
@@ -69,17 +69,13 @@ behavior from deployment options and unverified hardware behavior.
 The current hardware evidence is **one physical pilot frame**, not a tested Mom-and-Dad fleet.
 Album changes are eventually synchronized, not instant push delivery. Sleep is currently a
 black/dim app screen; true hardware display-off/tap-to-wake and remote power-on are unproven.
-In 0.6.1, online playback also uses the downloaded photo subset. Online-first shuffle across
-the full assigned library with an offline-only fallback cache is a requested future change,
-not an existing feature.
-See the [full limitations](docs/features-and-use-cases.md#boundaries-and-current-limitations)
-before using this as a rebuild or deployment guide.
+In 0.7.0, online playback selects across the full assigned library, reuses matching cached copies, and uses the bounded offline library on request failure. Online Shuffle exhausts its shuffled cycle before repeating. See [online playback](docs/online-playback.md).
 
 | Repository | Responsibility | Latest software |
 |---|---|---|
 | [This guide](https://github.com/klownicle/family-frame-setup) | Hardware, backups, update containment, end-to-end setup | Documentation snapshot |
 | [Launcher](https://github.com/klownicle/family-frame-launcher) | Dark Home chooser; Family Frame default; Frameo fallback | 0.5.0, code 5 |
-| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.6.1, code 34 |
+| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.7.0, code 35 |
 | [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.6.1 |
 
 ## Read and execute in this order
@@ -129,3 +125,5 @@ label. The original device configuration and cache were restored after capture.
 
 Photo: [David McLenachan / Unsplash](https://unsplash.com/photos/K8IlloSJ4fI),
 [Unsplash License](https://unsplash.com/license); third-party material, not MIT-licensed.
+
+* [Online-first playback, cache reuse and offline fallback](docs/online-playback.md)
