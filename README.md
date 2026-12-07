@@ -8,8 +8,8 @@ The existing Immich server remains a separate, unchanged service.
 |---|---|---|
 | [This guide](https://github.com/klownicle/family-frame-setup) | Hardware, backups, update containment, end-to-end setup | Documentation snapshot |
 | [Launcher](https://github.com/klownicle/family-frame-launcher) | Dark Home chooser; Family Frame default; Frameo fallback | 0.5.0, code 5 |
-| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.6.0, code 33 |
-| [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.6.0 |
+| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.6.1, code 34 |
+| [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.6.1 |
 
 ## Read and execute in this order
 
@@ -35,3 +35,12 @@ No credentials, device images, personal photos or signing keys are distributed h
 
 * [Weather, location search and clock](docs/weather-and-clock.md)
 * [GitHub APK mirroring, approval and persistent notices](docs/github-releases.md)
+
+
+## Screenshots
+
+See the screenshots in each product repository:
+
+- [Launcher](https://github.com/klownicle/family-frame-launcher#screenshots)
+- [Android app settings](https://github.com/klownicle/family-frame-android#screenshots)
+- [Manager dashboard and releases](https://github.com/klownicle/family-frames-manager#screenshots)
