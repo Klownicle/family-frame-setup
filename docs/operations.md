@@ -5,7 +5,7 @@
 | ADB says authorizing/unauthorized | Accept the frame's RSA prompt; select its exact serial. |
 | ADB offline or absent | Verify frame is responsive; About & controls → Maintenance → USB debugging Off/On. Restart the PC ADB server if needed. If still absent, use the physical power menu Restart. |
 | Wi-Fi screen has no Android Back button | Use Family Frame's own Wi-Fi/settings navigation. Physical power-menu Restart returns to Home if stuck in an external Android permission page. |
-| Sync/TLS errors after reboot | Check local date/time, timezone and certificate validity in About. Use Sync time now or set the clock manually. Never bypass TLS verification. |
+| Sync/TLS errors after reboot | Check local date/time, timezone and certificate validity in Connection. Use Sync time now or set the clock manually. Never bypass TLS verification. |
 | Public admin page is blocked | Expected without the custom header. Use trusted LAN admin URL and access key. |
 | Public page loads without header | Check deployed whole-host WAF expression, hostname and skip rules; a controller API header check alone does not block static HTML. |
 | Frame online but old photos | Check assignment source, sync progress/errors, hidden/cache-skip choices and byte/free-space limits. Online is a recent heartbeat, not proof all requested files are cached. |

@@ -13,13 +13,13 @@ of Immich. Keep all new services in a separate project named `family-frames`.
 1. Complete the hardware/access and backup guides. Leave the frame offline.
 2. Disable the two stock updaters. Install and configure pinned Rethink with Frameo blocked,
    always-on VPN and lockdown; verify on an isolated network as described in update-protection.
-3. Download the latest launcher and Family Frame APKs from their private GitHub Releases.
+3. Download the latest launcher and Family Frame APKs from their GitHub Releases.
    Compare SHA256SUMS and signer information. Keep the private signing materials if you will
    build future updates; release APKs do not contain a reusable private signing key.
 4. Install Family Frame **and** the launcher:
 
    ```powershell
-   & $adb -s '<FRAME_SERIAL>' install -r '.\Family-Frame-0.2.3.apk'
+   & $adb -s '<FRAME_SERIAL>' install -r '.\Family-Frame-0.6.0.apk'
    & $adb -s '<FRAME_SERIAL>' install -r '.\Frame-Launcher-0.5.0.apk'
    & $adb -s '<FRAME_SERIAL>' shell am start -n com.klownicle.framechooser/.MainActivity
    ```
