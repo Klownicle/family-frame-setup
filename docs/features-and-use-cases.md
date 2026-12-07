@@ -1,6 +1,6 @@
 # Why Family Frame: features, responsibilities and intended use
 
-This catalog describes Android **0.6.1 / build 34**, manager **0.6.1**, and launcher
+This catalog describes Android **0.7.0 / build 35**, manager **0.7.0**, and launcher
 **0.5.0 / build 5** as of December 7, 2026. It records implemented behavior and the intended
 household workflow. The physical pilot is a rooted Akimart ZN-DP1002 running stock Android
 8.1 on Rockchip RK3326; other devices and a larger fleet have not been certified.
@@ -86,7 +86,7 @@ household dashboard, not a multi-tenant service with separate recipient administ
 | Face-aware framing | Optional Immich face geometry helps protect people when cropping. When a safe Fill crop cannot retain the group, whole-photo Fit may leave borders. Person names/identities are not sent to the frame. |
 | Fades | Optional crossfades for automatic photo changes; swipe motion remains directly interactive. |
 | Countdown line | Optional thin reverse progress bar along the bottom. Pause stops the countdown. |
-| Photo order | Shuffle, Chronological, or Photos On This Day (Mixed). Shuffle avoids immediate repeats when another photo is available; it does not guarantee a complete no-repeat cycle. |
+| Photo order | Shuffle, Chronological, or Photos On This Day (Mixed). Online Shuffle uses a persistent full-library no-repeat cycle; offline shuffle avoids immediate repeats. |
 | Local library switches | Turn an attached source off/on in Slideshow configuration without removing its saved album choices. |
 | Hide a photo | Tap the red X, confirm Do Not Show Again, and hide it for this frame/source. Offline choices queue for reconnect. |
 | Hidden Images | On-device gallery with previews and Unhide. This gallery is on the app, not the management website. |
@@ -196,12 +196,13 @@ See [release operations](github-releases.md).
 
 ## Cache, reconnect and On This Day
 
-**Current behavior:** online and offline playback both use downloaded photos. A connected
-frame does not currently shuffle through every server photo outside its selected cache.
-Ordinary Shuffle avoids the immediately preceding asset but does not exhaust a shuffled
-deck before repeating. This can produce noticeable repeats even with thousands of photos
-assigned to the frame. Separate Immich asset records containing the same-looking photograph
-are also separate choices; no visual/perceptual duplicate detection is provided.
+**Current behavior (0.7.0):** online-first selection covers every eligible assigned photo,
+independently of the offline cache target. A matching cached file is reused without another
+image download. Otherwise the next photo downloads ahead of display. Request failures fall
+back to valid saved photos and the app retries online automatically. Ordinary online Shuffle
+visits each asset once per cycle using a persisted cursor; manual history navigation and
+weighted On This Day choices can intentionally repeat. Separate duplicate-looking Immich
+asset records remain separate choices; no perceptual duplicate detection is provided.
 
 The main cache is a stable random sample of up to **500 photos by default** from the union
 of assigned eligible photos. Direct selections have equal sampling weight. Normal polling,
@@ -215,7 +216,7 @@ Byte limits include staging and supporting photo files, so fewer photos may fit.
 allowance never promises more usable storage than the physical data partition can provide.
 
 On This Day matches the current month/day across years within assigned photos. It mixes
-matches with other cached photos, reducing emphasis when only a few matches exist. The
+matches with other online photos when connected, or cached photos when offline, reducing emphasis when only a few matches exist. The
 default target is 50%, capped at about 10% per ready matching photo. A supplemental online
 working set defaults to 24, configurable from 0 to 100; it shares the byte/free-space budget
 and cannot evict the main cache. No matches means ordinary shuffle. This avoids a one-photo
@@ -223,12 +224,10 @@ birthday taking over the entire day. See [the detailed cache/mix guide](multiple
 Supplemental files are additional to the main photo count, so inventory can exceed 500 even
 when the main target is 500; everything still shares the same byte allowance.
 
-**Requested next behavior, not implemented in 0.6.1:** online-first selection across the full
-assigned eligible library, with a shuffled no-repeat cycle, bounded prefetch of upcoming
-slides and offline-cache fallback on connection/request failure. The offline cache count
-would then constrain saved fallback photos rather than the whole online playback pool.
-This requires controller and app changes; increasing the existing cache limit does not
-provide that behavior.
+The bounded online working window keeps at most the current and next files in addition to
+the offline sample, within the same byte/free-space budget. It does not resample that cache
+on every advance. Under space pressure it can replace lower-priority offline files. See
+[online playback and validation limits](online-playback.md).
 
 After connectivity returns the frame retries synchronization. Successful reconciliation
 removes photos/albums no longer assigned or available; an offline device cannot learn a
