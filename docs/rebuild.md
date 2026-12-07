@@ -19,7 +19,7 @@ of Immich. Keep all new services in a separate project named `family-frames`.
 4. Install Family Frame **and** the launcher:
 
    ```powershell
-   & $adb -s '<FRAME_SERIAL>' install -r '.\Family-Frame-0.6.0.apk'
+   & $adb -s '<FRAME_SERIAL>' install -r '.\Family-Frame-0.6.1.apk'
    & $adb -s '<FRAME_SERIAL>' install -r '.\Frame-Launcher-0.5.0.apk'
    & $adb -s '<FRAME_SERIAL>' shell am start -n com.klownicle.framechooser/.MainActivity
    ```

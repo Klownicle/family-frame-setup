@@ -1,12 +1,12 @@
 # Multiple libraries and device management
 
-Current pilot: manager 0.2.2, Android 0.2.3/code26, launcher 0.5.0/code5.
+Current pilot: manager 0.6.1, Android 0.6.1/code34, launcher 0.5.0/code5.
 The existing Immich application, database and Compose project are unchanged. The
 controller reads photos through each account's API credentials.
 
 ## Attach accounts and share photos
 
-1. Add each account under Photo libraries using its own restricted API key. Use
+1. Add each account under Photo accounts using its own restricted API key. Use
    `album.read`, `asset.read`, `asset.view`; `face.read` is optional for face-aware Fill.
 2. Create a named frame, then use Connect a frame to generate a one-use setup code.
    A physical frame connects to that record; its enrollment is separate from library choices.
@@ -15,7 +15,7 @@ controller reads photos through each account's API credentials.
 4. On Photos, albums from attached accounts appear together with the library name.
    Share whole albums or individual photos. Identical Immich IDs from different accounts
    remain isolated by source, including media authorization and face hints.
-5. On the physical frame, Settings â†’ Photo libraries turns an attached account on/off.
+5. On the physical frame, Settings → Slideshow configuration turns an attached account on/off.
    Offline changes apply locally and are sent to the manager after reconnecting.
 
 The second real source account must exist and have its own key before it can be attached.
@@ -47,6 +47,10 @@ to 100,000 managed photos and 25,000 photos per album; incompatible pagination f
 with an error instead of silently accepting partial results.
 
 ## Stable cache and On This Day mix
+
+Online and offline playback currently both use the downloaded subset. Online-first playback
+across the full assigned library is a requested future change, not implemented in 0.6.1.
+Shuffle avoids immediate repeats but does not exhaust every eligible photo before repeating.
 
 The main cache is a stable random sample of up to the configured count (default500).
 Normal polls, date changes and switching playback order keep the same main selection.

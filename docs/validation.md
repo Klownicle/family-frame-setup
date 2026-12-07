@@ -9,8 +9,11 @@ The pilot is one rooted Android 8.1 frame; this is not a broad compatibility or 
   advanced. Do Not Update dismissed it without installing. After an owner-initiated restart,
   the latest offer appeared again. The owner installed 0.6.0 and confirmed the certificate
   button moved to Connection. Android installation still requires device approval.
-- New code 34 compiles/signs with the unchanged original signer. Its chipset/board report and
-  forced weather refresh require installation before claiming a new physical UI observation.
+- Code 34 is installed on the pilot with the unchanged original signer. Its heartbeat reports
+  Rockchip RK3326 and RK30 / rk3326 S101 LCD101. Actual controls-hidden/touched slideshow
+  screenshots used a temporary public scenic image; original connection/cache were restored
+  and the frame reported online with 500 main cached photos. Forced weather-refresh and manual
+  coordinate-editor interactions have not been re-measured on this build.
 - GitHub release policy: 27 checks; weather: 25; controller policy: 60. Admin: 59 tests and
   production build passed. Earlier isolated HTTP integration passed 25 groups.
 - An upstream weather failure recovered on code 33; the controller produced a fresh forecast
