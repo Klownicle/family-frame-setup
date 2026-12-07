@@ -47,7 +47,7 @@ multiple displays or offer overlapping features. Check their current documentati
 | Existing infrastructure | Independent Docker Compose manager alongside Immich, read-only API access, configurable controller URL/custom edge header, individual saved frame credentials, Cloudflare HTTPS route and trusted-LAN administration. No Home Assistant is required. |
 
 **[Read the complete feature catalog, settings ownership, usage examples and limits](docs/features-and-use-cases.md).**
-The catalog describes Android/manager **0.8.0** and launcher **0.5.0**; it separates implemented
+The catalog describes Android/manager **0.9.0** and launcher **0.5.0**; it separates implemented
 behavior from deployment options and unverified hardware behavior.
 
 ## Typical intended use
@@ -129,3 +129,5 @@ Photo: [David McLenachan / Unsplash](https://unsplash.com/photos/K8IlloSJ4fI),
 * [Online-first playback, cache reuse and offline fallback](docs/online-playback.md)
 
 * [Today: current-day chronological photos and new uploads](docs/today-playback.md)
+
+* [Alternate Libraries: Daily, Weekly and Monthly rotation](docs/alternate-libraries.md)
