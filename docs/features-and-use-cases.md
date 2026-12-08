@@ -1,6 +1,6 @@
 # Why Family Frame: features, responsibilities and intended use
 
-This catalog describes Android **0.9.0 / build 37**, manager **0.9.0**, and launcher
+This catalog describes Android **0.10.0 / build 38**, manager **0.10.0**, and launcher
 **0.5.0 / build 5** as of December 7, 2026. It records implemented behavior and the intended
 household workflow. The physical pilot is a rooted Akimart ZN-DP1002 running stock Android
 8.1 on Rockchip RK3326; other devices and a larger fleet have not been certified.
@@ -104,7 +104,7 @@ persistent per-frame preference. Unhiding makes a photo eligible again, not nece
 | Display & sound | Brightness and media volume, subject to the hardware's actual limits. |
 | Slideshow configuration | Duration, Fit/Fill, order, nested On This Day settings, fades, countdown line and attached-library switches. |
 | Geographic | Search a city/town/postal code and select a match, or enter coordinates and an optional name manually. Choose weather visibility, Fahrenheit/Celsius, detail level, size and side; Check weather now and see errors. The world-map picker has been removed. |
-| Sleep schedule | Daily sleep/wake times in the selected timezone. Equal times disable the schedule; tap temporarily wakes the dim/black display for 15 minutes. |
+| Sleep schedule | Daily sleep/wake times in the selected timezone. Equal times disable the schedule. Supported hardware backlight switches fully off while Android stays awake and playback pauses. Tap wakes for 1 minute by default; choose 1, 2, 5, 10, 15 or 30 minutes. |
 | Date & time | Startup time sync, Sync time now, manual date/time and timezone; optional on-screen clock, seven date/time formats, text size and side. |
 | Wi-Fi | Scan networks, connect/reconnect saved networks, inspect network details and disconnect, with a way back to photos. Android may require scan/location permission. |
 | Storage | Charts for photo/staging/other/free storage, adjustable photo byte allowance and confirmed Clear saved photo cache. Clearing keeps enrollment and sharing choices. |
@@ -302,8 +302,7 @@ the slideshow while the administrator changes sharing and checks status from hom
 - Photo-only playback; no video player, Immich uploads/editor or deletion of source originals.
 - No built-in recipient account portal, multi-administrator roles, arbitrary shell, full
   Android remote desktop, remote Wi-Fi-password distribution or remote power-on.
-- Sleep is a black/dim app screen. True hardware backlight-off with reliable touch/scheduled
-  wake has not been proven; a powered-off frame needs physical power-on.
+- Backlight sleep is pinned to the verified stock frame/API27/PWM driver. Host schedule tests and hardware helper/touch tests passed; complete Activity acceptance and overnight endurance follow owner installation. A powered-off frame still needs physical power-on.
 - Android 8.1/factory root remains. VPN containment does not make the device fully hardened;
   most preinstalled app traffic has not been converted to a default-deny allowlist.
 - Stock firmware boot artwork is unchanged. Recovery entry was observed, but full menu
@@ -323,3 +322,7 @@ For exact rebuilding and operational checks, follow [the main guide](../README.m
 ## Alternate Libraries
 
 Choose Daily, Weekly or Monthly in Slideshow configuration to give one enabled shared library the full slideshow for a calendar period in the frame time zone. Off preserves mixed playback. All existing photo orders work within the selected account; the offline cache remains intact. See [calendar behavior and rollout](alternate-libraries.md).
+
+## Backlight sleep and touch wake
+
+App0.10.0 replaces dimmed sleep with supported backlight power-off, pauses playback and restores the display on touch or schedule. The Display & sound wake-duration dropdown defaults to one minute and is also managed remotely. See [hardware guards, recovery and validation](backlight-sleep.md).
