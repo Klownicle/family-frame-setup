@@ -1,6 +1,6 @@
 # Why Family Frame: features, responsibilities and intended use
 
-This catalog describes Android **0.10.0 / build 38**, manager **0.10.0**, and launcher
+This catalog describes Android **0.10.1 / build 39**, manager **0.10.0**, and launcher
 **0.5.0 / build 5** as of December 7, 2026. It records implemented behavior and the intended
 household workflow. The physical pilot is a rooted Akimart ZN-DP1002 running stock Android
 8.1 on Rockchip RK3326; other devices and a larger fleet have not been certified.
@@ -302,7 +302,7 @@ the slideshow while the administrator changes sharing and checks status from hom
 - Photo-only playback; no video player, Immich uploads/editor or deletion of source originals.
 - No built-in recipient account portal, multi-administrator roles, arbitrary shell, full
   Android remote desktop, remote Wi-Fi-password distribution or remote power-on.
-- Backlight sleep is pinned to the verified stock frame/API27/PWM driver. Host schedule tests and hardware helper/touch tests passed; complete Activity acceptance and overnight endurance follow owner installation. A powered-off frame still needs physical power-on.
+- Backlight sleep checks the supported PWM driver/control on API27 or later, without a firmware-build allowlist. Host schedule tests and hardware helper/touch tests passed; complete Activity acceptance and overnight endurance follow owner installation. A powered-off frame still needs physical power-on.
 - Android 8.1/factory root remains. VPN containment does not make the device fully hardened;
   most preinstalled app traffic has not been converted to a default-deny allowlist.
 - Stock firmware boot artwork is unchanged. Recovery entry was observed, but full menu
@@ -326,3 +326,5 @@ Choose Daily, Weekly or Monthly in Slideshow configuration to give one enabled s
 ## Backlight sleep and touch wake
 
 App0.10.0 replaces dimmed sleep with supported backlight power-off, pauses playback and restores the display on touch or schedule. The Display & sound wake-duration dropdown defaults to one minute and is also managed remotely. See [hardware guards, recovery and validation](backlight-sleep.md).
+
+App0.10.1 corrects the saved-login startup placeholder and first-photo wake behavior. Backlight capability checks replace firmware-build allowlists. Manager0.10.0 remains compatible.
