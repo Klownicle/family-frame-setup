@@ -1,6 +1,6 @@
 # Why Family Frame: features, responsibilities and intended use
 
-This catalog describes Android **0.10.1 / build 39**, manager **0.10.0**, and launcher
+This catalog describes Android **0.11.0 / build 40**, manager **0.11.0**, and launcher
 **0.5.0 / build 5** as of December 7, 2026. It records implemented behavior and the intended
 household workflow. The physical pilot is a rooted Akimart ZN-DP1002 running stock Android
 8.1 on Rockchip RK3326; other devices and a larger fleet have not been certified.
@@ -328,3 +328,7 @@ Choose Daily, Weekly or Monthly in Slideshow configuration to give one enabled s
 App0.10.0 replaces dimmed sleep with supported backlight power-off, pauses playback and restores the display on touch or schedule. The Display & sound wake-duration dropdown defaults to one minute and is also managed remotely. See [hardware guards, recovery and validation](backlight-sleep.md).
 
 App0.10.1 corrects the saved-login startup placeholder and first-photo wake behavior. Backlight capability checks replace firmware-build allowlists. Manager0.10.0 remains compatible.
+
+## Simulated evening light and photo controls
+
+Optional pre-sleep dimming (Off by default) fades over 1–6 hours and catches up on late enable/startup. Manual edits temporarily hold or cancel the cycle; pre-simulation brightness returns for wake. Status is available locally/remotely. Top/Bottom image alignment and vertical dragging retain face-aware Fill, Fit, pinch and horizontal navigation. A Libraries submenu preserves a compact main page and requires at least one enabled source. See [complete behavior and validation](display-controls.md).
