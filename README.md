@@ -47,7 +47,7 @@ multiple displays or offer overlapping features. Check their current documentati
 | Existing infrastructure | Independent Docker Compose manager alongside Immich, read-only API access, configurable controller URL/custom edge header, individual saved frame credentials, Cloudflare HTTPS route and trusted-LAN administration. No Home Assistant is required. |
 
 **[Read the complete feature catalog, settings ownership, usage examples and limits](docs/features-and-use-cases.md).**
-The catalog describes Android/manager **0.10.0** and launcher **0.5.0**; it separates implemented
+The catalog describes Android/manager **0.11.0** and launcher **0.5.0**; it separates implemented
 behavior from deployment options and unverified hardware behavior.
 
 ## Typical intended use
@@ -133,3 +133,5 @@ Photo: [David McLenachan / Unsplash](https://unsplash.com/photos/K8IlloSJ4fI),
 * [Alternate Libraries: Daily, Weekly and Monthly rotation](docs/alternate-libraries.md)
 
 * [Backlight-off sleep and configurable touch wake](docs/backlight-sleep.md)
+
+* [Scheduled dimming, brightness restoration, photo alignment and library controls](docs/display-controls.md)
