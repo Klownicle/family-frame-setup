@@ -73,7 +73,7 @@ In 0.7.0, online playback selects across the full assigned library, reuses match
 |---|---|---|
 | [This guide](https://github.com/klownicle/family-frame-setup) | Hardware, backups, update containment, end-to-end setup | Documentation snapshot |
 | [Launcher](https://github.com/klownicle/family-frame-launcher) | Dark Home chooser; Family Frame default; Frameo fallback | 0.5.0, code 5 |
-| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.14.1, code 45 |
+| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.14.2, code 46 |
 | [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.14.0 |
 
 ## Read and execute in this order
@@ -144,3 +144,8 @@ Android **0.14.0 / build44** and manager **0.14.0** remove per-library Photo Ord
 ## Failed-photo recovery0.14.1
 
 Android **0.14.1/build45** skips an isolated unusable preview and requests a replacement while keeping verified cached files. Online playback advances past bad previews. No manager deployment is needed; manager **0.14.0** is compatible. See [behavior, safeguards and validation](docs/failed-photo-handling.md).
+
+
+## Known Wi-Fi networks0.14.2
+
+Android **0.14.2 / build46** adds Wi-Fi → Known Networks and confirmed per-network Forget actions, including saved networks outside scan range. Frame enrollment, cached photos and VPN protection are preserved. See [behavior and validation](docs/known-wifi-networks.md).
