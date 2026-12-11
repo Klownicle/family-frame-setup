@@ -1,5 +1,24 @@
 # Changelog
 
+## Android 0.12.0/code42 / manager 0.12.0 - 2026-12-11
+
+- Retain verified online previews in an automatic secondary cache. Reuse primary then secondary bytes before downloading, preserve the primary offline sample, keep a 1 GiB floor plus bounded working space, stop secondary growth at capacity and continue streaming uncached photos.
+- Report secondary bytes/count/full state with an additional blue storage segment on the frame and manager. Clear cache clears both tiers. Revalidate secondary copies in bounded rotating batches; discard hidden, revoked, revised or corrupt copies.
+- Add source-specific Photo Order, Image Alignment and Photo Fit overrides with Default inheritance. Expose them beside management library checkboxes and in the on-device Libraries submenu. Keep independent online source cursors when orders differ and preserve source chronology across unrelated Today date rollovers.
+- Preserve existing sharing, cache selection, source toggles, launcher and APK approval. Local unit/host/build checks, all35 isolated HTTP integration groups and deployed browser override controls passed. The separate manager deployed with backups and preservation checks. Physical-frame acceptance follows owner approval/install. See SECONDARY_CACHE_AND_LIBRARIES.md.
+
+## Android 0.11.1/code41 - 2026-12-11
+
+- Treat temporary touch wake during scheduled sleep as an inactivity timeout. Each touch, including ongoing swipes and the first wake gesture release, restarts the configured re-sleep interval.
+- Preserve the consumed first wake gesture, normal day/night schedule, configured duration and existing backlight safeguards. Background polling and playback do not renew the timer.
+- Add12 virtual-clock assertions for renewed expiry, repeated activity, all configured durations and daytime/morning boundaries. Native policy tests and the signed APK build pass. Publish pending owner approval; manager0.11.1 and launcher0.5.0 code are unchanged.
+
+## Manager 0.11.1 - 2026-12-10
+
+- Add a Library dropdown in Photos & albums. Require a selection when multiple libraries are attached; automatically load the sole library.
+- Keep album search global across all attached libraries, regardless of the dropdown. Clearing search restores the selected library scope. Preserve assignments and drafts while switching libraries; show Camera uploads only for the browsed library unless searching globally.
+- Add four filtering regression tests and a synthetic browser fixture. All 63 admin tests and production build pass. Browser checks cover required selection, global search, preserved cross-library saves and automatic single-library loading. Android 0.11.0 and launcher 0.5.0 remain unchanged.
+
 ## Android 0.11.0/code40 / manager 0.11.0 - 2026-12-09
 
 - Add simulated pre-sleep dimming, Off by default, with a 1–6 hour linear fade, immediate mid-window/startup catch-up, persistent manual hold or daily cancellation, and original-brightness restoration for wake. Report progress locally and to management.
