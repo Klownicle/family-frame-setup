@@ -47,7 +47,7 @@ multiple displays or offer overlapping features. Check their current documentati
 | Existing infrastructure | Independent Docker Compose manager alongside Immich, read-only API access, configurable controller URL/custom edge header, individual saved frame credentials, Cloudflare HTTPS route and trusted-LAN administration. No Home Assistant is required. |
 
 **[Read the complete feature catalog, settings ownership, usage examples and limits](docs/features-and-use-cases.md).**
-The catalog describes Android/manager **0.13.0** and launcher **0.5.0**; it separates implemented
+The catalog describes Android/manager **0.14.0** and launcher **0.5.0**; it separates implemented
 behavior from deployment options and unverified hardware behavior.
 
 ## Typical intended use
@@ -73,8 +73,8 @@ In 0.7.0, online playback selects across the full assigned library, reuses match
 |---|---|---|
 | [This guide](https://github.com/klownicle/family-frame-setup) | Hardware, backups, update containment, end-to-end setup | Documentation snapshot |
 | [Launcher](https://github.com/klownicle/family-frame-launcher) | Dark Home chooser; Family Frame default; Frameo fallback | 0.5.0, code 5 |
-| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.13.0, code 43 |
-| [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.13.0 |
+| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.14.0, code 44 |
+| [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.14.0 |
 
 ## Read and execute in this order
 
@@ -135,17 +135,6 @@ Photo: [David McLenachan / Unsplash](https://unsplash.com/photos/K8IlloSJ4fI),
 * [Scheduled dimming, brightness restoration, photo alignment and library controls](docs/display-controls.md)
 
 
+## Presentation-only library overrides0.14.0
 
-
-
-## Secondary cache and per-library playback0.12.0
-
-Android **0.12.0 / build42** and manager **0.12.0** add an automatic secondary cache for encountered online photos and per-library Photo Order, Image Alignment and Photo Fit overrides. Primary offline selection stays unchanged; Default inherits the main setting. Clear cache clears both tiers. See [behavior, storage safeguards and validation](docs/secondary-cache-and-libraries.md).
-
-
-
-
-
-## Offline playback and compact libraries0.13.0
-
-Android **0.13.0 / build43** and manager **0.13.0** use one **Save libraries** action for attachments and overrides, compact library rows, explicitly primary-only cache galleries, and offline playback from both cache tiers with saved/local slideshow and per-library settings. See [behavior, legacy metadata migration and storage safeguards](docs/secondary-cache-and-libraries.md).
+Android **0.14.0 / build44** and manager **0.14.0** remove per-library Photo Order. Image Alignment and Photo Fit remain in two compact columns with Default inheritance. The main Photo Order controls every eligible library, online and offline. Old order fields are ignored/retired without changing sharing or the primary cache. See [behavior and migration](docs/secondary-cache-and-libraries.md).
