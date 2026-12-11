@@ -47,7 +47,7 @@ multiple displays or offer overlapping features. Check their current documentati
 | Existing infrastructure | Independent Docker Compose manager alongside Immich, read-only API access, configurable controller URL/custom edge header, individual saved frame credentials, Cloudflare HTTPS route and trusted-LAN administration. No Home Assistant is required. |
 
 **[Read the complete feature catalog, settings ownership, usage examples and limits](docs/features-and-use-cases.md).**
-The catalog describes Android/manager **0.14.0** and launcher **0.5.0**; it separates implemented
+The catalog describes Android/manager **0.14.0** and launcher **0.5.1**; it separates implemented
 behavior from deployment options and unverified hardware behavior.
 
 ## Typical intended use
@@ -72,7 +72,7 @@ In 0.7.0, online playback selects across the full assigned library, reuses match
 | Repository | Responsibility | Latest software |
 |---|---|---|
 | [This guide](https://github.com/klownicle/family-frame-setup) | Hardware, backups, update containment, end-to-end setup | Documentation snapshot |
-| [Launcher](https://github.com/klownicle/family-frame-launcher) | Dark Home chooser; Family Frame default; Frameo fallback | 0.5.0, code 5 |
+| [Launcher](https://github.com/klownicle/family-frame-launcher) | Dark Home chooser; Family Frame default; Frameo fallback | 0.5.1, code 6 |
 | [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.14.2, code 46 |
 | [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.14.0 |
 
@@ -154,3 +154,6 @@ Android **0.14.2 / build46** adds Wi-Fi → Known Networks and confirmed per-net
 ## Consistent firewall deployment
 
 Use the same [standard DNS/firewall default-deny profile](docs/firewall-standard.md) on every supported frame. It includes the exact controller-host DNS exception, package-based UID resolution and traffic/recovery checks. A Family Frame APK update does not automatically change Rethink configuration.
+
+
+Launcher **0.5.1 / build6** removes the Frameo network toggle. The offline fallback and read-only blocking status remain. [Behavior and update path](docs/launcher-offline.md).
