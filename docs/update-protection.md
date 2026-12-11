@@ -85,4 +85,4 @@ A full Family Frame-only network allowlist has not been applied. Preserve DHCP/s
 DNS and time recovery when designing one. See [the measured review](network-review.md).
 
 
-Under universal lockdown, the legacy launcher Frameo Allow network switch is not an effective online override. Leave Frameo blocked and use its offline fallback. See [the documented limitation](firewall-standard.md#existing-launcher-limitation).
+Launcher0.5.1 removes the Frameo Allow/Block network button and all rule-changing commands. Keep Frameo blocked as an offline fallback. Older launchers retain the incompatible control; leave it unused until updated. See [the current behavior](launcher-offline.md).

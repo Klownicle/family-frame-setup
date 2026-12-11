@@ -33,8 +33,10 @@ On Dad: actual app-UID authenticated public HTTPS passed with500 selected photos
 
 Mom was not USB-connected for this alignment check; its baseline is the previously recorded policy. On both devices the saved policy is independent of which library or manager enrollment is selected.
 
-## Existing launcher limitation
+## Launcher behavior
 
-The launcher's legacy Frameo **Allow network** control changes Frameo's app Allow/Block rule; it does not override universal lockdown or the system resolver restriction. Under this standard profile, leave it blocked. Frameo can still launch offline, but that old control must not be interpreted as verified internet permission. Supporting an intentional Frameo online exception with accurate status requires a separate launcher change and network test; this alignment does not publish a launcher APK or relax the default policy.
+Launcher **0.5.1/build6** removes the Frameo Allow/Block network button and all rule-changing commands. It retains read-only blocking status, Check again, Network controls and the offline Frameo fallback. Family Frame remains the automatic default. This is the preferred behavior for the strict profile; no intentional Frameo internet override is supplied.
+
+Older launcher0.5.0 installations still have the legacy Allow control, which does not override universal lockdown or the system resolver restriction. Leave that control unused until the launcher is updated. The manager's Family Frame APK workflow does not deploy the launcher; it uses a separate USB update. See [the launcher change and validation](launcher-offline.md).
 
 Factory root and old Android remain outside the security guarantee of a local VPN firewall. This is a measured containment profile, not proof that a privileged compromise cannot defeat it.
