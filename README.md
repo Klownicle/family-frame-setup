@@ -149,3 +149,8 @@ Android **0.14.1/build45** skips an isolated unusable preview and requests a rep
 ## Known Wi-Fi networks0.14.2
 
 Android **0.14.2 / build46** adds Wi-Fi → Known Networks and confirmed per-network Forget actions, including saved networks outside scan range. Frame enrollment, cached photos and VPN protection are preserved. See [behavior and validation](docs/known-wifi-networks.md).
+
+
+## Consistent firewall deployment
+
+Use the same [standard DNS/firewall default-deny profile](docs/firewall-standard.md) on every supported frame. It includes the exact controller-host DNS exception, package-based UID resolution and traffic/recovery checks. A Family Frame APK update does not automatically change Rethink configuration.
