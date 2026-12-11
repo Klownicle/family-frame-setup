@@ -1,5 +1,7 @@
 # Network containment review â€” December7,2026
 
+**Update, December11:** the legacy findings below are superseded for new deployments by [the standard DNS/firewall default-deny profile](firewall-standard.md). The second pilot frame has been aligned; applying a Family Frame APK alone does not configure Rethink.
+
 This is a measured investigation, not a claim that Android8.1 is secure against privileged
 malware. No new broad firewall rules were applied during this review.
 

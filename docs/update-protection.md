@@ -1,5 +1,7 @@
 # Preventing stock updates before internet access
 
+Use [the standard firewall profile](firewall-standard.md) on every frame; APK installation alone does not apply it. That guide includes the tested system-DNS exception and verification gates.
+
 There are **two independent update paths**. Both were addressed, while keeping Frameo installed
 and enabled as a selectable fallback.
 
@@ -22,7 +24,7 @@ pwsh -File .\scripts\Set-StockUpdaterPolicy.ps1 -Serial '<FRAME_SERIAL>' -Mode R
 
 Inspect and retain the readback. Do not substitute an unconditional enable of both packages:
 one may originally have been disabled. The Rockchip service shares Android's system UID 1000;
-**never block all system UID 1000 network traffic** as an updater fix.
+do not block shared system UID1000 merely as an updater-package fix. The [strict profile](firewall-standard.md) separately tests system traffic containment and Wi-Fi/DHCP reconnection on the supported pilot hardware.
 
 ## 2. Block Frameo's integrated network/self-updater
 
@@ -36,9 +38,9 @@ Pilot signer certificate SHA-256:
 `1f32d432e81a1dc5c00aafeb0c6636cd7819965d174420e59db9675dff7a88e9`.
 
 1. Stay offline. Install the pinned APK through ADB; open Rethink and complete its VPN consent.
-2. Select **Firewall** or **DNS + Firewall** mode. DNS-only mode does not block an application's traffic.
+2. Select **DNS and Firewall** mode and enable **Block all except bypassed apps and IPs**. DNS-only and legacy firewall-only profiles do not match the current deployment baseline.
 3. In the app's per-application rules, block `net.frameo.frame`. Allow Family Frame and the
-   Rethink service to perform their intended traffic. Resolve package UIDs on this device;
+   Rethink service to perform their intended traffic, keeping Family Frame inside the VPN with **Bypass Universal**. Apply the exact controller-host exception for the observed system resolver UID as described in the standard profile. Resolve package UIDs on this device;
    do not reuse numeric UIDs copied from a different installation.
 4. In Android VPN settings select Rethink as **Always-on VPN**, and enable **Block connections
    without VPN** (lockdown). With working root, read back the equivalent user-0 settings:
@@ -81,3 +83,6 @@ flash or physical factory reset. See the recovery guide for the limits of the fa
 The pilot also blocks new/unknown app connections, but most preinstalled packages remain allowed.
 A full Family Frame-only network allowlist has not been applied. Preserve DHCP/system UID1000,
 DNS and time recovery when designing one. See [the measured review](network-review.md).
+
+
+Under universal lockdown, the legacy launcher Frameo Allow network switch is not an effective online override. Leave Frameo blocked and use its offline fallback. See [the documented limitation](firewall-standard.md#existing-launcher-limitation).
