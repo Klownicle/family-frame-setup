@@ -1,7 +1,7 @@
 # Why Family Frame: features, responsibilities and intended use
 
-This catalog describes Android **0.11.1 / build 41**, manager **0.11.0**, and launcher
-**0.5.0 / build 5** as of December 7, 2026. It records implemented behavior and the intended
+This catalog describes Android **0.12.0 / build 42**, manager **0.12.0**, and launcher
+**0.5.0 / build 5** as of December 11, 2026. It records implemented behavior and the intended
 household workflow. The physical pilot is a rooted Akimart ZN-DP1002 running stock Android
 8.1 on Rockchip RK3326; other devices and a larger fleet have not been certified.
 
@@ -334,3 +334,11 @@ App0.10.1 corrects the saved-login startup placeholder and first-photo wake beha
 Optional pre-sleep dimming (Off by default) fades over 1–6 hours and catches up on late enable/startup. Manual edits temporarily hold or cancel the cycle; pre-simulation brightness returns for wake. Status is available locally/remotely. Top/Bottom image alignment and vertical dragging retain face-aware Fill, Fit, pinch and horizontal navigation. A Libraries submenu preserves a compact main page and requires at least one enabled source. See [complete behavior and validation](display-controls.md).
 
 App0.11.1 treats temporary touch wake as an idle timeout: touches and swipes restart the configured interval. See [sleep behavior](backlight-sleep.md). Manager0.11.1 code remains unchanged.
+
+
+
+
+
+## Secondary bandwidth cache and independent library presentation0.12.0
+
+Online selection checks primary files, then persistent secondary previews, before downloading. The secondary tier grows into spare space while preserving the 1 GiB floor and working reserve; full means new uncached selections keep using bandwidth. It does not bias online selection or enlarge the bounded offline catalog. Both clear together. Each attached library can inherit or override Photo Order, Top/Bottom alignment and Fit/Fill locally or through management. Different effective orders retain independent weighted source cursors. See [complete behavior and limits](secondary-cache-and-libraries.md).
