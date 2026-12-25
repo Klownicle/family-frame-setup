@@ -2,6 +2,8 @@
 
 ## December 25, 2026
 
+- Document manager 0.15.4 album selection for Latest Only, including partial shares, temporary Camera Uploads access and how to end it.
+
 - Document Android 0.15.0 (build 47) and manager 0.15.3, including Latest Only (Static), individual Camera Uploads filters and offline behavior.
 - Explain how an administrator can test a pending APK on one frame before general approval.
 - Update the rebuild examples to use launcher 0.5.1 (build 6) with the offline Frameo fallback.

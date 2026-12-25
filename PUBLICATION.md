@@ -1,5 +1,5 @@
 # Publication snapshot
 
-Updated December 25, 2026 for manager 0.15.3, Android 0.15.0 (build 47) and launcher 0.5.1 (build 6). Manager source commit `f94d51024219c451fe4cd7ff7a89555ee16bdf3b`.
+Updated December 25, 2026 for manager 0.15.4, Android 0.15.0 (build 47) and launcher 0.5.1 (build 6). Manager source commit 866284c98cba6667eea91843f0227b649a3d6d08.
 
-The manager passed 40 isolated integration groups, 42 playback assertions, 70 admin tests and the production web build. Deployment checks confirmed preservation of frame settings, sharing and existing services. An online pilot frame reported the expected photo after a tied import. Host tests exercised offline restart with a saved selection and a pending replacement. They did not simulate a physical power cut.
+The manager passed 42 isolated integration groups, 42 playback assertions, 71 admin tests and the production web build. Deployment checks confirmed the Camera Uploads access preview, Immich connectivity and preservation of existing assignments, settings and releases. The new selection rules were tested with synthetic photos. No Android or launcher changes were required.

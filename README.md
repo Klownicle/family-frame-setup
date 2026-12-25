@@ -47,7 +47,7 @@ multiple displays or offer overlapping features. Check their current documentati
 | Existing infrastructure | Independent Docker Compose manager alongside Immich, read-only API access, configurable controller URL/custom edge header, individual saved frame credentials, Cloudflare HTTPS route and trusted-LAN administration. No Home Assistant is required. |
 
 **[Read the complete feature catalog, settings ownership, usage examples and limits](docs/features-and-use-cases.md).**
-The catalog covers Android **0.15.0** (build 47), manager **0.15.3** and launcher **0.5.1** (build 6).
+The catalog covers Android **0.15.0** (build 47), manager **0.15.4** and launcher **0.5.1** (build 6).
 
 ## Typical intended use
 
@@ -73,13 +73,13 @@ In 0.7.0, online playback selects across the full assigned library, reuses match
 | [This guide](https://github.com/klownicle/family-frame-setup) | Hardware, backups, update containment, end-to-end setup | Documentation snapshot |
 | [Launcher](https://github.com/klownicle/family-frame-launcher) | Dark Home chooser; Family Frame default; Frameo fallback | 0.5.1, code 6 |
 | [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.15.0, code 47 |
-| [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.15.3 |
+| [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.15.4 |
 
 ## Keep a single photo on screen
 
-For a frame that shows one photo until the family shares another, choose **Latest Only (Static)**. In the manager, pick one shared album, select Camera Uploads from a specific library, or leave the album blank to follow all enabled libraries. The frame keeps the selected photo on screen during outages if a valid copy is saved. See [selection, ties and offline behavior](docs/features-and-use-cases.md#latest-only-static).
+For a frame that shows one photo until the family shares another, choose **Latest Only (Static)**. In the manager, choose any album or Camera Uploads from an attached library. A collection with individual picks uses only those picks. Choosing an unassigned collection lets it supply the latest photo for this mode alone. Leave **All enabled libraries** selected to use only existing assignments. The frame keeps the selected photo on screen during outages if a valid copy is saved. See [selection, ties and offline behavior](docs/features-and-use-cases.md#latest-only-static).
 
-Download the [manager 0.15.3 source package](https://github.com/Klownicle/family-frames-manager/releases/tag/v0.15.3), [Android 0.15.0](https://github.com/Klownicle/family-frame-android/releases/tag/v0.15.0) and [launcher 0.5.1](https://github.com/Klownicle/family-frame-launcher/releases/tag/v0.5.1). See [testing a pending APK on one frame](docs/github-releases.md) before approving it for everyone.
+Download the [manager 0.15.4 source package](https://github.com/Klownicle/family-frames-manager/releases/tag/v0.15.4), [Android 0.15.0](https://github.com/Klownicle/family-frame-android/releases/tag/v0.15.0) and [launcher 0.5.1](https://github.com/Klownicle/family-frame-launcher/releases/tag/v0.5.1). See [testing a pending APK on one frame](docs/github-releases.md) before approving it for everyone.
 
 ## Read and execute in this order
 
