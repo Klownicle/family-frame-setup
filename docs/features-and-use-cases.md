@@ -1,6 +1,6 @@
 # Why Family Frame: features, responsibilities and intended use
 
-This catalog describes Android **0.15.0 / build 47**, manager **0.15.3**, and launcher
+This catalog describes Android **0.15.0 / build 47**, manager **0.15.4**, and launcher
 **0.5.1 / build 6** as of December 25, 2026. It records implemented behavior and the intended
 household workflow. The physical pilot is a rooted Akimart ZN-DP1002 running stock Android
 8.1 on Rockchip RK3326; other devices and a larger fleet have not been certified.
@@ -197,9 +197,20 @@ See [release operations](github-releases.md).
 
 Use this mode for a family event or a single changing portrait. The frame holds one photo until a new eligible selection is ready. Timed rotation, manual slide changes and alternating libraries pause in this mode.
 
-1. In **Photos & albums**, share the photos or whole albums the frame may see.
-2. In **Frame settings**, set **Photo order** to **Latest Only (Static)**. The frame user can also choose this order. Only the administrator can set the album filter.
-3. Pick a shared album, Camera Uploads from one attached library, or all enabled libraries. Save the settings. A Camera Uploads entry marked **shared photos only** filters existing shares. To include future camera uploads automatically, share the whole Camera Uploads collection first. Hidden photos and libraries disabled on the frame stay excluded.
+In **Frame settings**, set **Photo order** to **Latest Only (Static)**. The frame user can also choose this order. Only the administrator can select a collection. The picker lists every album and Camera Uploads from each attached library.
+
+| Album choice | Eligible photos |
+| --- | --- |
+| All enabled libraries | Only the frame's usual assignments across enabled libraries |
+| A fully shared album or Camera Uploads | All eligible photos in that collection |
+| A collection with individual picks and no whole share | Only those picks, including new ones as you select them |
+| An unassigned collection with no picks | The whole collection, including future additions, for Latest Only playback |
+
+For a vacation, choose **Camera Uploads** from the correct library. Check the access note below the picker, then choose **Save settings**. You can follow new uploads without sharing them in Shuffle or creating an Immich album. Only the latest eligible photo is shown. Hidden photos and disabled libraries stay excluded.
+
+A direct pick counts in every collection containing that photo within the same library. Sharing an overlapping whole album does not count as a direct pick. A saved partial selection waits if its last pick disappears. Existing restricted filters keep their access on upgrade. To expand one, choose **Allow album in Latest Only** when offered and save.
+
+To end the exception, choose **All enabled libraries** and save. Switching modes alone remembers the album for next time. Allow the frame to sync, since a disconnected frame can still show its last saved photo.
 
 The manager checks for new members between polls. A newly added old scan can replace a recent capture. On first use or when several photos appear together, it compares Immich upload times, then capture times. Exact ties use the lowest original Immich photo ID, which matched the tested phone album. Other clients can sort ties differently. A grid position alone cannot establish when a photo joined an album.
 
