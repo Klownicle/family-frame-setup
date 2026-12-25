@@ -1,7 +1,7 @@
 # Why Family Frame: features, responsibilities and intended use
 
-This catalog describes Android **0.14.2 / build 46**, manager **0.14.0**, and launcher
-**0.5.0 / build 5** as of December 11, 2026. It records implemented behavior and the intended
+This catalog describes Android **0.15.0 / build 47**, manager **0.15.3**, and launcher
+**0.5.1 / build 6** as of December 25, 2026. It records implemented behavior and the intended
 household workflow. The physical pilot is a rooted Akimart ZN-DP1002 running stock Android
 8.1 on Rockchip RK3326; other devices and a larger fleet have not been certified.
 
@@ -86,7 +86,7 @@ household dashboard, not a multi-tenant service with separate recipient administ
 | Face-aware framing | Optional Immich face geometry helps protect people when cropping. When a safe Fill crop cannot retain the group, whole-photo Fit may leave borders. Person names/identities are not sent to the frame. |
 | Fades | Optional crossfades for automatic photo changes; swipe motion remains directly interactive. |
 | Countdown line | Optional thin reverse progress bar along the bottom. Pause stops the countdown. |
-| Photo order | Shuffle, Chronological, Photos On This Day (Mixed), or Today. Online Shuffle uses a persistent full-library no-repeat cycle; offline shuffle avoids immediate repeats. |
+| Photo order | Shuffle, Chronological, Photos On This Day (Mixed), Today, or Latest Only (Static). Online Shuffle uses a persistent full-library no-repeat cycle; offline shuffle avoids immediate repeats. |
 | Local library switches | Turn an attached source off/on in Slideshow configuration without removing its saved album choices. |
 | Hide a photo | Tap the red X, confirm Do Not Show Again, and hide it for this frame/source. Offline choices queue for reconnect. |
 | Hidden Images | On-device gallery with previews and Unhide. This gallery is on the app, not the management website. |
@@ -177,15 +177,14 @@ Check GitHub now works independently. The interval is disabled when scheduled ch
 
 1. Publish a stable APK release with its required version/size/hash manifest.
 2. The controller imports it **awaiting approval**. Existing cached releases survive a GitHub outage.
-3. The server owner reviews and approves it. Following frames receive the highest approved
-   version; an individual frame may instead be pinned to a specific approved release.
+3. To try it on one frame, an administrator can use **Releases** then **Send to a frame**. Select the frame and pending version and choose **Send test build**. This leaves global approval unchanged. Use **Follow latest approved release** to end the test pin. When ready, the owner can approve the build for all following frames.
 4. The app verifies the download, package, version and original signer. The recipient still
    confirms Android installation. No unattended install or silent firmware update is provided.
 
 With startup checking enabled, an available update shows a persistent top notice offering
 Update or **Do Not Update**. It has no timeout and never installs itself. A higher offered
 version prompts again; a cold app start/reboot checks and offers the latest eligible version
-again. A specific approved-version pin takes precedence. An older pin cannot bypass Android's
+again. A specific version pin takes precedence, including an explicit test pin. An older pin cannot bypass Android's
 downgrade/signature rules. Automatic notices can be disabled locally; manual checks remain.
 
 The administrator can download catalog APKs, upload a signed APK manually, and configure
@@ -194,13 +193,25 @@ protected, so the catalog can exceed the nominal retention count. This is the Fa
 app update path; launcher, manager, firewall and firmware upgrades are separate operator tasks.
 See [release operations](github-releases.md).
 
+## Latest Only (Static)
+
+Use this mode for a family event or a single changing portrait. The frame holds one photo until a new eligible selection is ready. Timed rotation, manual slide changes and alternating libraries pause in this mode.
+
+1. In **Photos & albums**, share the photos or whole albums the frame may see.
+2. In **Frame settings**, set **Photo order** to **Latest Only (Static)**. The frame user can also choose this order. Only the administrator can set the album filter.
+3. Pick a shared album, Camera Uploads from one attached library, or all enabled libraries. Save the settings. A Camera Uploads entry marked **shared photos only** filters existing shares. To include future camera uploads automatically, share the whole Camera Uploads collection first. Hidden photos and libraries disabled on the frame stay excluded.
+
+The manager checks for new members between polls. A newly added old scan can replace a recent capture. On first use or when several photos appear together, it compares Immich upload times, then capture times. Exact ties use the lowest original Immich photo ID, which matched the tested phone album. Other clients can sort ties differently. A grid position alone cannot establish when a photo joined an album.
+
+When disconnected, the frame holds its cached selection, including after a restart. If a replacement is still downloading, the previous eligible photo can remain visible if saved. With neither photo available the frame waits for sync. It never shuffles unrelated saved photos in this mode. A successful sync picks up changes automatically.
+
 ## Today: a chronological daily stream
 
 Today shows only captures from the current full calendar date in the frame's time zone, in capture-time order. It loops through the day, discovers newly uploaded captures, and resets at local midnight. Camera uploads participates only when shared to that frame. Empty days wait for photos; old photographs uploaded today remain old captures. The main offline sample stays intact. See [Today setup, caching and validation](today-playback.md).
 
 ## Cache, reconnect and On This Day
 
-**Current behavior (0.7.0):** online-first selection covers every eligible assigned photo,
+For rotating modes, online-first selection covers every eligible assigned photo,
 independently of the offline cache target. A matching cached file is reused without another
 image download. Otherwise the next photo downloads ahead of display. Request failures fall
 back to valid saved photos and the app retries online automatically. Ordinary online Shuffle
@@ -254,10 +265,10 @@ have pilot caps of 100 sources/100 frames, not a demonstrated fleet-capacity pro
 - A dark Home chooser defaults to Family Frame after ten visible seconds, can pause its
   countdown and retains manual Frameo fallback. Returning to it restores its launch behavior.
 - Frameo remains installed/enabled. Its network policy is independent of launching it; the
-  launcher exposes guarded Allow/Block controls for the pinned Rethink integration.
+  launcher shows the blocking status and keeps Frameo available as an offline fallback.
 - Both standalone stock updater packages are disabled on the recognized firmware. Frameo's
   integrated updater is contained separately through Rethink's per-app firewall, always-on
-  VPN and lockdown. Allowing Frameo network access can allow its updates; Block must be restored.
+  VPN and lockdown. Keep Frameo blocked to contain its integrated updater.
 - The app checks/retries recovery of the pinned VPN. New/unknown app blocking is configured;
   a complete device-wide Family Frame-only allowlist has **not** been established.
 - Controller URL and custom edge headers are configurable and retained privately. Changing
