@@ -1,5 +1,11 @@
 # Changelog
 
+## December 25, 2026
+
+- Document Android 0.15.0 (build 47) and manager 0.15.3, including Latest Only (Static), individual Camera Uploads filters and offline behavior.
+- Explain how an administrator can test a pending APK on one frame before general approval.
+- Update the rebuild examples to use launcher 0.5.1 (build 6) with the offline Frameo fallback.
+
 ## Android0.14.2/code46 - 2026-12-11
 
 - Add Wi-Fi → Known Networks with saved entries, connected status and individual confirmed Forget actions, including out-of-range networks. Keep nearby scanning and Disconnect available.

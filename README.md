@@ -41,14 +41,13 @@ multiple displays or offer overlapping features. Check their current documentati
 | Administrator sharing | Name/enroll frames; attach one or several read-only Immich source accounts; select different albums, individual photos or Camera uploads for each frame; replace source API keys. |
 | Remote settings and status | Change supported shared settings; see recent online/offline status, uptime, app version, sync/errors, storage charts and hardware including chipset/board; inspect reported cache inventory and queue replacements. |
 | Remote assistance | Request a screenshot-and-tap session with on-frame approval and a visible Stop control. Unattended approval can be enabled only on the physical device. |
-| Software management | Mirror stable GitHub APKs into a local catalog, manually or on a schedule; require owner approval; follow the latest approved release or pin a version per frame; keep/download local copies and configure retention. Installation still requires device approval. |
+| Software management | Mirror signed APKs from GitHub. Test a pending release on one frame, approve a release for followers, or pin a version. Each installation requires confirmation on the frame. |
 | Offline operation | Bounded persistent photo cache, reconnect/retry, progress and a limited activity log, stale-assignment cleanup after reconnect, configurable space allowance and a 1 GiB free-space safeguard. |
 | Appliance setup | Dark startup chooser with Family Frame default and Frameo fallback; separate stock updater disabling; pinned Rethink VPN/firewall containment; guarded USB debugging, maintenance and graceful power controls on the tested hardware. |
 | Existing infrastructure | Independent Docker Compose manager alongside Immich, read-only API access, configurable controller URL/custom edge header, individual saved frame credentials, Cloudflare HTTPS route and trusted-LAN administration. No Home Assistant is required. |
 
 **[Read the complete feature catalog, settings ownership, usage examples and limits](docs/features-and-use-cases.md).**
-The catalog describes Android/manager **0.14.0** and launcher **0.5.1**; it separates implemented
-behavior from deployment options and unverified hardware behavior.
+The catalog covers Android **0.15.0** (build 47), manager **0.15.3** and launcher **0.5.1** (build 6).
 
 ## Typical intended use
 
@@ -73,8 +72,14 @@ In 0.7.0, online playback selects across the full assigned library, reuses match
 |---|---|---|
 | [This guide](https://github.com/klownicle/family-frame-setup) | Hardware, backups, update containment, end-to-end setup | Documentation snapshot |
 | [Launcher](https://github.com/klownicle/family-frame-launcher) | Dark Home chooser; Family Frame default; Frameo fallback | 0.5.1, code 6 |
-| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.14.2, code 46 |
-| [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.14.0 |
+| [Android app](https://github.com/klownicle/family-frame-android) | Slideshow, offline cache, settings and user-approved updates | 0.15.0, code 47 |
+| [Manager](https://github.com/klownicle/family-frames-manager) | Admin website, controller API and independent Docker deployment | 0.15.3 |
+
+## Keep a single photo on screen
+
+For a frame that shows one photo until the family shares another, choose **Latest Only (Static)**. In the manager, pick one shared album, select Camera Uploads from a specific library, or leave the album blank to follow all enabled libraries. The frame keeps the selected photo on screen during outages if a valid copy is saved. See [selection, ties and offline behavior](docs/features-and-use-cases.md#latest-only-static).
+
+Download the [manager 0.15.3 source package](https://github.com/Klownicle/family-frames-manager/releases/tag/v0.15.3), [Android 0.15.0](https://github.com/Klownicle/family-frame-android/releases/tag/v0.15.0) and [launcher 0.5.1](https://github.com/Klownicle/family-frame-launcher/releases/tag/v0.5.1). See [testing a pending APK on one frame](docs/github-releases.md) before approving it for everyone.
 
 ## Read and execute in this order
 

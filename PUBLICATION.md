@@ -1,7 +1,5 @@
 # Publication snapshot
 
-Prepared December 11, 2026 from monorepo commit `f179ad71f72d053ed47fe8e14cdc871edb50b582`. Android0.14.2/code46; manager0.14.0 and launcher0.5.0/code5 unchanged.
+Updated December 25, 2026 for manager 0.15.3, Android 0.15.0 (build 47) and launcher 0.5.1 (build 6). Manager source commit `f94d51024219c451fe4cd7ff7a89555ee16bdf3b`.
 
-Native policy suite passed, including20 saved-network assertions. API27 APK compilation and original-signer verification passed. On the physical pilot, the production APK helper rejected a changed identity and removed a temporary unconnected system-owned saved network; a fresh process confirmed absence and the active hotspot/IP was unchanged. No APK was installed or approved. Touchscreen layout, Cancel, and connected-network forgetting await owner-approved installation. Manager0.14.0 and launcher0.5.0 are unchanged.
-
-Private credentials, signing material, firmware, runtime state and photos are excluded. This is a curated source export; GitHub supplies its own commit history.
+The manager passed 40 isolated integration groups, 42 playback assertions, 70 admin tests and the production web build. Deployment checks confirmed preservation of frame settings, sharing and existing services. An online pilot frame reported the expected photo after a tied import. Host tests exercised offline restart with a saved selection and a pending replacement. They did not simulate a physical power cut.
